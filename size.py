@@ -1,7 +1,27 @@
 import os
+import sys
 from PIL import Image
 import tkinter as tk
 from tkinter import messagebox
+
+# ... (tus constantes y funciones igual) ...
+
+def ruta_recurso(nombre):
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, nombre)
+
+# === INTERFAZ ===
+ventana = tk.Tk()
+ventana.title("Compressor")
+ventana.resizable(False, False)
+
+try:
+    ventana.iconbitmap(ruta_recurso("size.ico"))
+except Exception:
+    pass  # si no encuentra el icono, que no falle el programa
+
+entry_ruta = tk.Entry(ventana, width=50)
+# ... el resto igual
 
 MAX_ANCHO = 1000
 CALIDAD = 75

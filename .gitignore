@@ -1,0 +1,16 @@
+# Python - caché
+__pycache__/
+*.py[cod]
+*.pyo
+
+# PyInstaller - archivos generados
+/build/
+/dist/
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales
+*.log
+*.tmp
